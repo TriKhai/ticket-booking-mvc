@@ -1,0 +1,15 @@
+logging:
+  level:
+    root: WARN
+    com.foxbae.ticketbookingmvc: DEBUG
+    org.springframework.test: INFO
+
+  file:
+    name: logs/test/ticketbooking-test.log
+
+  logback:
+    rollingpolicy:
+      file-name-pattern: logs/test/archived/test-%d{yyyy-MM-dd}.%i.log.gz
+      max-file-size: 5MB
+      max-history: 7
+      total-size-cap: 100MB

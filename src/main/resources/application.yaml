@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: ticketbookingmvc
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ticket_booking}
+    username: ${DB_USERNAME:ticket}
+    password: ${DB_PASSWORD:ticket}
+  
+  # Dùng SPRING_PROFILES_ACTIVE trong .env thì spring nó tự quét
+  # profiles: 
+  #   active: dev
+
+  flyway: 
+    enabled: true
+
+  jpa:
+    open-in-view: false # 
+    hibernate:
+      ddl-auto: validate # check mapping entity vs table in db/validate là check xem entity và table có match không match thì err
+    properties:
+      hibernate.jdbc.time_zone: UTC # múi giờ VD: VN khớp với Nhật
+
+logging: 
+  level: 
+    root: INFO
+    com.foxbae.ticketbookingmvc: INFO
+
+  file:
+    name: logs/ticketbooking.log
+  
+  logback:
+    rollingpolicy:
+      file-name-pattern: logs/archived/ticketbooking-%d{yyyy-MM-dd}.%i.log.gz
+      max-file-size: 10MB
+      max-history: 30
+      total-size-cap: 1GB
+      clean-history-on-start: false
+
+server:
+  port: 9001
+
+

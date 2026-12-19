@@ -1,0 +1,20 @@
+logging:
+  level:
+    root: WARN
+    com.foxbae.ticketbookingmvc: INFO
+    org.springframework: WARN
+    org.hibernate: WARN
+
+  file:
+    name: ${LOG_FILE:logs/prod/ticketbooking-prod.log}
+
+  logback:
+    rollingpolicy:
+      file-name-pattern: logs/prod/archived/prod-%d{yyyy-MM-dd}.%i.log.gz
+      max-file-size: 20MB
+      max-history: 30
+      total-size-cap: 2GB
+    
+  structured:
+    format:
+      console: ecs
