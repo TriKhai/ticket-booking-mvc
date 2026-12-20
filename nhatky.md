@@ -57,3 +57,31 @@
 
 - End-To-End Test: Kiểm tra 1 luồng nghiệp vụ
 
+- @BeforeEach: Yêu cầu chạy hàm trước @Test VD có hàm setup có annotation @BeforeEach thì mỗi lần chạy hàm có annotation @Test sẽ chạy setup trước
+
+
+## 6. Exception
+
+- Enum (Enumeration):là 1 kiểu dữ liệu trong java dùng định nghĩa tập hợp các giá trị cố định được xác định trước.
+
+- Exception: là 1 đối tượng trong java đại diện cho 1 tình huống bất thường xảy ra trong quá trình thực thi chương trình.
+
+- Try-catch: Java cung cấp để bắt và xử lý một số exception.
+
+- Throw: dùng để chủ động ném ra một exception.
+
+- GlobalExceptionHandler: Thay vì phải viết try catch xử lý exception ở từng controller mình dùng GlobalExceptionHandler để xử lý exception tập trung.
+
+    @RestControllerAdvice: Đánh dấu một class có thể xử lý exception cho các Controller.
+
+    @ExceptionHandler: Xác định phương thức xử lý một loại exception cụ thể.
+
+- record là 1 kiểu khai báo class đặc biệt (từ java 16), giúp lưu trữ dữ liệu. Nó tự sinh Constructor, Getter, equals, hashcode, toString,...
+
+
+## 7.
+
+- @Enumerated(EnumType.STRING) dùng để làm gì? Java lưu Role dưới dạng Enum, nhưng PostgreSQL cần lưu dữ liệu xuống database. Vậy Enum sẽ được chuyển thành gì? => Lúc này nó sẽ cho db biết lưu dạng String
+
+giải quyết vấn đề ánh xạ Enum Java sang database bằng tên, tránh phụ thuộc vào thứ tự khai báo Enum.
+
